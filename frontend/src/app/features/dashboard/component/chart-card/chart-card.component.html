@@ -1,0 +1,33 @@
+<div class="card shadow-sm" style="max-width: auto">
+  <div class="card-body p-2 text-center">
+    <h6 class="card-title m-5">{{ title }}</h6>
+
+    <div class="d-flex justify-content-end mb-3">
+      <div class="btn-group">
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [class.active]="viewMode === 'day'"
+          (click)="changeView('day')"
+        >
+          Jour
+        </button>
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [class.active]="viewMode === 'month'"
+          (click)="changeView('month')"
+        >
+          Mois
+        </button>
+        <button
+          class="btn btn-sm btn-outline-primary"
+          [class.active]="viewMode === 'year'"
+          (click)="changeView('year')"
+        >
+          Année
+        </button>
+      </div>
+    </div>
+
+    <canvas #chartCanvas height="100" width="260"></canvas>
+  </div>
+</div>

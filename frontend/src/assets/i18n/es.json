@@ -1,0 +1,93 @@
+{
+  "HEADER": {
+    "SEARCH": "Buscar...",
+    "MEGA_MENU": "Mega Menú",
+    "NOTIFICATIONS": {
+      "TITLE": "Notificaciones",
+      "VIEW_ALL": "Ver todo",
+      "LOAD_MORE": "Ver más..",
+      "FIRST": {
+        "TITLE": "Su pedido se ha realizado",
+        "TEXT": "Si varios idiomas fusionan la gramática",
+        "TIME": "hace 3 minutos"
+      },
+      "SECOND": {
+        "TITLE": "James Lemire",
+        "TEXT": "Parecerá un inglés simplificado",
+        "TIME": "hace 1 hora"
+      },
+      "THIRD": {
+        "TITLE": "Su artículo ha sido enviado",
+        "TEXT": "Si varios idiomas fusionan la gramática",
+        "TIME": "hace 3 minutos"
+      },
+      "FOUR": {
+        "TITLE": "Salena Layfield",
+        "TEXT": "Como un escéptico amigo de Cambridge occidental",
+        "TIME": "hace 1 hora"
+      }
+    },
+    "SETTINGS": "Configuración",
+    "UI": {
+      "TITLE": "Componentes de la interfaz de usuario",
+      "LIGHTBOX": "LightBox",
+      "RANGE_SLIDER": "Control deslizante de rango",
+      "SWEET_ALERT": "Alerta dulce",
+      "RATING": "Calificación",
+      "FORMS": "Formularios",
+      "TABLES": "Tablas",
+      "CHARTS": "Gráficos"
+    },
+    "APPLICATIONS": {
+      "TITLE": "Aplicaciones",
+      "ECOMMERCE": "Comercio electrónico",
+      "CALENDAR": "Calendario",
+      "EMAIL": "Correo electrónico",
+      "PROJECTS": "Proyectos",
+      "TASKS": "Tareas",
+      "CONTACTS": "Contactos"
+    },
+    "EXTRA_PAGES": {
+      "TITLE": "Páginas extra",
+      "LIGHT_SIDEBAR": "Barra lateral ligera",
+      "COMPACT_SIDEBAR": "Barra lateral compacta",
+      "HORIZONTAL_LAYOUT": "Diseño horizontal",
+      "MAINTENANCE": "Mantenimiento",
+      "COMING SOON": "Próximamente",
+      "TIMELINE": "Timeline",
+      "FAQ": "Preguntas frecuentes"
+    },
+    "LOGIN": {
+      "PROFILE": "Perfil",
+      "MY_WALLET": "Mi billetera",
+      "SETTINGS": "Configuración",
+      "LOCK_SCREEN": "Pantalla de bloqueo",
+      "LOGOUT": "Cerrar sesión"
+    }
+  },
+  "MENUITEMS": {
+    "MENU": {
+      "TEXT": "Menú"
+    },
+    "DASHBOARDS": {
+      "TEXT": "Tableros",
+      "BADGE": "04",
+      "LIST": {
+        "DEFAULT": "Defecto",
+        "SAAS": "Saas",
+        "CRYPTO": "Cripto",
+        "BLOG": "Blog",
+        "JOBS": "Trabajos"
+      }
+    },
+    "PAGES": {
+      "TEXT": "Páginas"
+    },    
+    "HISTORIQUE":{
+      "TEXT":"Histórico"
+    },
+    "SOLFEGE":{
+      "TEXT": "audio a soflege"
+    }
+  }
+}

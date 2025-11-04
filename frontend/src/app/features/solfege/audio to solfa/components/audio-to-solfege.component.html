@@ -1,0 +1,163 @@
+<div
+  class="d-flex flex-column justify-content-center align-items-center bg-light p-4"
+>
+  <main
+    class="p-4 p-md-5 w-100"
+    role="main"
+    aria-label="Affichage de la partition musicale"
+  >
+    <h2
+      class="text-center fw-bold text-secondary mb-4 mb-md-5"
+      style="font-size: 2.25rem"
+    >
+      🎼 Affichage de la partition musicale
+    </h2>
+
+    <div
+      class="container d-flex flex-column justify-content-center align-items-center"
+    >
+      <!-- Upload input centré -->
+      <label
+        for="audioFile"
+        class="d-flex flex-column justify-content-center align-items-center border border-2 border-secondary rounded-3 bg-white cursor-pointer p-4 text-center mb-4"
+        style="
+          width: 280px;
+          height: 140px;
+          transition: background-color 0.3s ease;
+        "
+        onmouseover="this.style.backgroundColor='#f8f9fa';"
+        onmouseout="this.style.backgroundColor='white';"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="40"
+          height="40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="mb-3 text-secondary"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M7 16V4a1 1 0 011-1h8a1 1 0 011 1v12M5 20h14M12 10l4 4m0 0l-4 4m4-4H8"
+          />
+        </svg>
+        <p class="mb-1 fw-semibold text-secondary fs-6">
+          Cliquez pour sélectionner un fichier audio
+        </p>
+        <p class="text-secondary small mb-0">MP3, WAV, MusicXML.</p>
+        <small *ngIf="selectedFileName" class="text-secondary fst-italic">
+          Fichier sélectionné : {{ selectedFileName }}
+        </small>
+        <input
+          id="audioFile"
+          type="file"
+          accept="audio/*, .musicxml, .xml, .mid"
+          (change)="onFileSelected($event)"
+          class="d-none"
+        />
+      </label>
+
+      <!-- Select + boutons en row centrée -->
+      <div
+        class="d-flex flex-row justify-content-center align-items-center gap-3"
+      >
+        <!-- Select conversion -->
+        <select
+          (change)="onTypeChange($any($event.target).value)"
+          class="form-select"
+          style="width: 200px"
+          aria-label="Sélecteur de type de conversion"
+          [disabled]="availableConversions.length === 0"
+        >
+          <option value="" disabled selected>🎼 Convertir en ...</option>
+          <option *ngFor="let type of availableConversions" [value]="type">
+            {{
+              type === "solfa"
+                ? "🎼 Solfa normal"
+                : type === "jazz"
+                ? "🎷 Jazz"
+                : type === "augmented"
+                ? "🎵 Augmenté"
+                : type === "separate"
+                ? "🎶 Séparer stems"
+                : ""
+            }}
+          </option>
+        </select>
+
+        <!-- Upload -->
+        <button
+          (click)="uploadFile()"
+          class="btn btn-primary"
+          aria-label="Envoyer le fichier"
+        >
+          Envoyer
+        </button>
+      </div>
+
+      <!-- Select stems seulement si type = 'separate' -->
+      <div *ngIf="selectedType === 'separate'" class="mt-2">
+        <label for="stemsSelect" class="form-label">Nombre de stems :</label>
+        <select
+          id="stemsSelect"
+          class="form-select"
+          (change)="onStemsChange($any($event.target).value)"
+        >
+          <option value="2" selected>2 (Voix + Accompagnement)</option>
+          <option value="4">
+            4 (voix, la batterie, la basse et les autres instruments)
+          </option>
+          <option value="5">
+            5 (voix, la batterie, la basse, le piano et les autres)
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div
+      *ngIf="isLoading$ | async"
+      class="d-flex justify-content-center align-items-center gap-3 mb-4 mb-md-5"
+      role="status"
+      aria-live="polite"
+    >
+      <div
+        class="spinner-border text-secondary"
+        role="status"
+        aria-label="Chargement"
+        style="width: 2.5rem; height: 2.5rem"
+      >
+        <span class="visually-hidden">Chargement...</span>
+      </div>
+      <p class="text-secondary fw-semibold fs-6 mb-0">Chargement...</p>
+    </div>
+
+    <!-- Error -->
+    <div
+      *ngIf="errorMessage$ | async as err"
+      class="alert alert-danger fw-semibold mb-4 mb-md-5"
+      role="alert"
+    >
+      {{ err }}
+    </div>
+
+    <!-- Partition -->
+    <div #osmdContainer aria-label="Affichage de la partition musicale"></div>
+
+    <!-- Bouton PDF -->
+    <div class="d-flex justify-content-end mt-4 mt-md-5" *ngIf="hasScore">
+      <button
+        (click)="downloadPDF()"
+        class="btn btn-primary fw-bold px-5 py-2"
+        aria-label="Télécharger la partition en PDF"
+      >
+        📄 Télécharger en PDF
+      </button>
+    </div>
+  </main>
+</div>

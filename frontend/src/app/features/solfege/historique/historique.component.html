@@ -1,0 +1,170 @@
+<div class="container">
+  <!-- Header -->
+  <header class="mb-4 text-center">
+    <h1 class="fw-bold text-primary mb-1">
+      <i class="fas fa-history me-2"></i> Historique des Actions
+    </h1>
+    <p class="text-muted">Suivez facilement vos activités et leurs détails</p>
+
+    <!-- Search & Filter -->
+    <div class="row g-2 mt-4 justify-content-center">
+      <div class="col-md-5">
+        <div class="input-group shadow-sm rounded-pill">
+          <span class="input-group-text bg-white border-0 rounded-start-pill">
+            <i class="fas fa-search text-muted"></i>
+          </span>
+          <input
+            type="text"
+            class="form-control border-0 rounded-end-pill"
+            [(ngModel)]="searchTerm"
+            (input)="filterData()"
+            placeholder="Rechercher une action..."
+          />
+        </div>
+      </div>
+      <div class="col-md-3">
+        <select
+          class="form-select shadow-sm rounded-pill"
+          [(ngModel)]="filterExtension"
+          (change)="filterData()"
+        >
+          <option value="all">Tous les types</option>
+          <option *ngFor="let ext of extensionsList" [value]="ext">
+            {{ ext }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select
+          class="form-select shadow-sm rounded-pill"
+          [(ngModel)]="filterDate"
+          (change)="filterData()"
+        >
+          <option value="all">Toutes dates</option>
+          <option value="today">Aujourd'hui</option>
+          <option value="week">Cette semaine</option>
+          <option value="month">Ce mois</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Timeline Card -->
+  <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+    <div
+      class="card-header bg-white border-0 py-3 px-4 d-flex justify-content-between align-items-center"
+    >
+      <h5 class="mb-0 fw-bold text-dark">
+        <i class="fas fa-stream me-2 text-primary"></i> Chronologie
+      </h5>
+      <small class="text-muted"
+        ><i class="fas fa-database me-1"></i> {{ filteredData.length }} actions
+        trouvées</small
+      >
+    </div>
+
+    <div class="list-group list-group-flush">
+      <!-- Empty state -->
+      <div
+        *ngIf="filteredData.length === 0"
+        class="list-group-item text-center text-muted py-5"
+      >
+        <i class="fas fa-exclamation-circle fa-lg me-2"></i> Aucun résultat
+      </div>
+
+      <!-- Items -->
+      <div
+        *ngFor="let item of paginatedData"
+        class="list-group-item border-0 border-bottom py-4 px-4"
+      >
+        <div class="d-flex align-items-start">
+          <!-- Icon -->
+          <div class="me-3">
+            <span
+              class="d-flex align-items-center justify-content-center rounded-circle shadow-sm"
+              style="width: 45px; height: 45px; background: #f0f4ff"
+            >
+              <i
+                class="fas {{ getActionIcon(item.type) }} text-primary"
+                style="font-size: 1.1rem"
+              ></i>
+            </span>
+          </div>
+
+          <!-- Content -->
+          <div class="flex-grow-1">
+            <!-- Header: action + date -->
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <h6 class="fw-bold mb-0 text-dark">{{ item.action }}</h6>
+              <small class="text-muted">{{ formatDate(item.timestamp) }}</small>
+            </div>
+
+            <!-- Fichier audio -->
+            <div *ngIf="item.fichier_audio">
+              <p class="mb-2 small text-secondary">
+                <i class="fas fa-file-audio me-1"></i> Nom:
+                {{ item.fichier_audio.nom }}
+              </p>
+              <p class="mb-2 small text-secondary">
+                <i class="fas fa-link me-1"></i> Chemin:
+                {{ item.fichier_audio.chemin }}
+              </p>
+              <p class="mb-2 small text-secondary">
+                <i class="fas fa-clock me-1"></i> Durée:
+                {{ item.fichier_audio.duration }}
+              </p>
+              <p class="mb-2 small text-secondary">
+                <i class="fas fa-microchip me-1"></i> Format:
+                {{ item.fichier_audio.format }}
+              </p>
+              <p class="mb-2 small text-secondary">
+                <i class="fas fa-calendar-alt me-1"></i> Date upload:
+                {{ item.fichier_audio.date_upload | date : "short" }}
+              </p>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+              <button
+                class="btn btn-sm btn-primary rounded-pill px-3"
+                (click)="downloadFile(item.filename)"
+              >
+                <i class="fas fa-download me-1"></i> Télécharger
+              </button>
+
+              <button
+                class="btn btn-sm btn-danger rounded-pill px-3"
+                (click)="deleteAction(item)"
+              >
+                <i class="fas fa-trash-alt me-1"></i> Supprimer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div
+      class="card-footer bg-light border-0 py-3 px-4 d-flex justify-content-between align-items-center"
+    >
+      <button
+        class="btn btn-outline-secondary btn-sm rounded-pill px-3"
+        (click)="prevPage()"
+        [disabled]="currentPage === 1"
+      >
+        <i class="fas fa-chevron-left me-1"></i> Précédent
+      </button>
+      <span class="text-muted small"
+        >Page {{ currentPage }} / {{ totalPages }}</span
+      >
+      <button
+        class="btn btn-outline-secondary btn-sm rounded-pill px-3"
+        (click)="nextPage()"
+        [disabled]="currentPage === totalPages"
+      >
+        Suivant <i class="fas fa-chevron-right ms-1"></i>
+      </button>
+    </div>
+  </div>
+</div>

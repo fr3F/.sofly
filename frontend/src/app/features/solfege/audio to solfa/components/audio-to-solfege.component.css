@@ -1,0 +1,63 @@
+.solfege-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+.solfege-canvas {
+  width: 100%;
+  overflow: auto;
+  background: white;
+  padding: 15px;
+  border: 1px solid #eee;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 2rem;
+  color: #3498db;
+}
+
+.musical-spinner {
+  font-size: 3rem;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-15px); }
+}
+
+.error-state {
+  color: #e74c3c;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+button {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+/* Amélioration de la visibilité des éléments de solfège */
+.osmd-note {
+  fill: #2c3e50 !important;
+}
+
+.osmd-stem {
+  stroke: #2c3e50 !important;
+  stroke-width: 0.8px !important;
+}
+
+.osmd-barline {
+  stroke-width: 1.5px !important;
+}

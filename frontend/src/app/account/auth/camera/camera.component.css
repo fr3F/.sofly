@@ -1,0 +1,18 @@
+.camera-container {
+  text-align: center;
+}
+
+video {
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid #ccc;
+}
+
+button {
+  margin: 0 5px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}

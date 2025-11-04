@@ -1,0 +1,21 @@
+h2 {
+  font-size: 1.5rem;
+}
+
+.breadcrumb {
+  font-size: 0.9rem;
+
+  .breadcrumb-item a {
+    text-decoration: none;
+    color: #0d6efd; // Bootstrap primary
+    transition: color 0.2s;
+
+    &:hover {
+      color: #0a58ca;
+    }
+  }
+
+  .breadcrumb-item.active {
+    color: #6c757d; // texte grisé
+  }
+}

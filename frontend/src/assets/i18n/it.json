@@ -1,0 +1,93 @@
+{
+  "HEADER": {
+    "SEARCH": "Cerca...",
+    "MEGA_MENU": "Mega Menu",
+    "NOTIFICATIONS": {
+      "TITLE": "Notifiche",
+      "VIEW_ALL": "Visualizza tutto",
+      "LOAD_MORE": "Visualizza altro..",
+      "FIRST": {
+        "TITLE": "Il tuo ordine è stato effettuato",
+        "TEXT": "Se più lingue si fondono la grammatica",
+        "TIME": "3 minuti fa"
+      },
+      "SECOND": {
+        "TITLE": "James Lemire",
+        "TEXT": "Sembrerà un inglese semplificato.",
+        "TIME": "1 ora fa"
+      },
+      "THIRD": {
+        "TITLE": "Il tuo articolo è spedito",
+        "TEXT": "Se più lingue si fondono la grammatica",
+        "TIME": "3 minuti fa"
+      },
+      "FOUR": {
+        "TITLE": "Salena Layfield",
+        "TEXT": "Come mio scettico amico di Cambridge occidentale.",
+        "TIME": "1 ora fa"
+      }
+    },
+    "SETTINGS": "Settings",
+    "UI": {
+      "TITLE": "Componenti dell'interfaccia utente",
+      "LIGHTBOX": "LightBox",
+      "RANGE_SLIDER": "Range Slider",
+      "SWEET_ALERT": "Sweet Alert",
+      "RATING": "Rating",
+      "FORMS": "Moduli",
+      "TABLES": "Tavoli",
+      "CHARTS": "Grafici"
+    },
+    "APPLICATIONS": {
+      "TITLE": "Applicazioni",
+      "ECOMMERCE": "Ecommerce",
+      "CALENDAR": "Calendario",
+      "EMAIL": "Email",
+      "PROJECTS": "Progetti",
+      "TASKS": "Compiti",
+      "CONTACTS": "Contatti"
+    },
+    "EXTRA_PAGES": {
+      "TITLE": "Pagine extra",
+      "LIGHT_SIDEBAR": "Light Sidebar",
+      "COMPACT_SIDEBAR": "Barra laterale compatta",
+      "HORIZONTAL_LAYOUT": "Layout orizzontale",
+      "MAINTENANCE": "Manutenzione",
+      "COMING SOON": "Prossimamente",
+      "TIMELINE": "Cronologia",
+      "FAQ": "FAQs"
+    },
+    "LOGIN": {
+      "PROFILE": "Profile",
+      "MY_WALLET": "Il mio portafoglio",
+      "SETTINGS": "Impostazioni",
+      "LOCK_SCREEN": "Blocca schermo",
+      "LOGOUT": "Logout"
+    }
+  },
+  "MENUITEMS": {
+    "MENU": {
+      "TEXT": "Menù"
+    },
+    "DASHBOARDS": {
+      "TEXT": "cruscotti",
+      "BADGE": "04",
+      "LIST": {
+        "DEFAULT": "Predefinita",
+        "SAAS": "Saas",
+        "CRYPTO": "Crypto",
+        "BLOG": "Blog",
+        "JOBS": "Lavori"
+      }
+    },
+    "PAGES": {
+      "TEXT": "pagine"
+    },
+    "HISTORIQUE":{
+      "TEXT":"Storico"
+    },
+    "SOLFEGE":{
+      "TEXT": "audio da ascoltare"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<div class="d-flex flex-column min-vh-100 bg-light">
+  <app-page-title
+    [title]="'Tableau de bord'"
+    [breadcrumbItems]="['Accueil', 'Dashboard']"
+  ></app-page-title>
+
+  <main class="flex-grow-1 container">
+    <div class="row g-4 mt-3" *ngIf="!isLoading; else loading">
+      <!-- Passer le userId au composant chart-card -->
+      <app-chart-card
+        type="line"
+        title="Activité des fichiers"
+        [userId]="currentUserId"
+      ></app-chart-card>
+
+      <div class="col-lg-6">
+        <app-note-chart
+          [data]="chartData"
+          [labels]="chartLabels"
+          title="Les notes utiliser"
+          *ngIf="!error; else errorMessage"
+        ></app-note-chart>
+
+        <ng-template #errorMessage>
+          <div class="alert alert-danger" role="alert">
+            {{ error }}
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="col-lg-6">
+        <app-recent-transcriptions
+          [userId]="currentUserId"
+          [limit]="10"
+        ></app-recent-transcriptions>
+      </div>
+    </div>
+
+    <ng-template #loading>
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+      </div>
+    </ng-template>
+  </main>
+</div>

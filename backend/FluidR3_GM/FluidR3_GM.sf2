@@ -1,0 +1,63 @@
+Chapitre I. 	Le solfège
+I.1	Historique
+I.1.1	Historique musique
+I.1.2	Historique solfège
+I.2	Bases fondamentales des solfèges
+I.2.1	Notes et leur rôle
+I.2.2	Porter musicale
+I.3	Eléments rythmique et mélodiques
+I.3.1	Figures rythmiques
+I.3.2	Solfège rythmique et mélodique
+I.4	Outils pratique de solfège
+I.4.1	Clés musicales
+I.4.2	Chiffrage et mesures
+I.5	Utilité pratique de solfège
+I.5.1	Lire et Comprendre une partition
+I.5.2	Apprendre, jouer et chanter la musique
+I.6	Compétences développées grâce au SOLFY
+I.6.1	Développement de l’oreille musicale
+I.6.2	Capacités d’analyse et de créativité
+ajouter le phrase de transition ici 
+
+Chapitre II. 	Traitement d’un signal audio to solfège et problème associés
+II.1	Acquisition du signal audio
+II.1.1	Importation du fichier
+II.1.2	Vérification du format et la qualité
+1.	Séparation des sources avec Spleeter
+II.2	Phase du traitement audio to solfège
+II.2.1	Prétraitement du signal
+1.	Nettoyage du bruit de fond
+2.	Découpage en trames temporelles
+II.2.2	Analyse fréquentielle
+1.		Application de la FFT (Fast Fourier Transform)
+2.	Détection des pics de fréquence
+II.2.3	Reconnaissance des notes et des rythmes
+1.	Application de la FFT (Fast Fourier Transform)
+2.	Détection des pics de fréquence
+I.1.1	Transcription en solfège
+1.	Organisation des notes détectées
+2.	Génération d’un fichier MusicXML
+I.1.2	Visualisation et export
+1.		Affichage de la partition (OpenSheetMusicDisplay)
+2.	Exportation dans différents formats
+I.2	Problématiques liées à la transcription en solfège
+I.2.1	Problèmes techniques d’analyse audio
+I.2.2	Reconnaissance de notes imprécis
+I.2.3	Difficulté avec les percussions mélodiques
+I.2.4	Défis liés à la transcription en solfège
+I.1.1	Identification des nuances musicales
+ajouter le phrase de transition ici 
+
+Chapitre III. 	Intelligence Artificielle pour le traitement audio to solfège
+ajouter le phrase de transition ici 
+
+III.5	Système de gestion de base de données
+III.5.1	MySQL
+III.5.2	PostgreSQL
+III.5.3	MongoSQL
+III.5.4	Comparaison des SGBD
+III.5.5	Choix retenus
+rediger le choix retenux en mysql avec leur avantage
+
+
+Chapitre IV. 	Interface de l’application web SOLFY

@@ -1,0 +1,182 @@
+<div class="account-pages my-5 pt-sm-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6 col-xl-5">
+        <div class="card overflow-hidden">
+          <div class="bg-primary-subtle">
+            <div class="row">
+              <div class="col-7">
+                <div class="text-primary p-4">
+                  <h5 class="text-primary">Inscription gratuite</h5>
+                  <p>Créez dès maintenant votre compte Solfy.</p>
+                </div>
+              </div>
+              <div class="col-5 align-self-end">
+                <img
+                  src="assets/images/profile-img.png"
+                  alt="Image de profil"
+                  class="img-fluid"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="card-body pt-0">
+            <div>
+              <a routerLink="/">
+                <div class="avatar-md profile-user-wid mb-4">
+                  <span class="avatar-title rounded-circle bg-light">
+                    <img
+                      src="assets/images/logo.svg"
+                      alt="Logo"
+                      class="rounded-circle"
+                      height="34"
+                    />
+                  </span>
+                </div>
+              </a>
+            </div>
+            <div class="p-2">
+              <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" novalidate>
+                <!-- Alert succès / erreur -->
+                <ngb-alert
+                  *ngIf="successmsg"
+                  type="success"
+                  [dismissible]="false"
+                >
+                  Inscription réussie.
+                </ngb-alert>
+                <ngb-alert *ngIf="error" type="danger" [dismissible]="false">
+                  {{ error }}
+                </ngb-alert>
+
+                <!-- Nom d'utilisateur -->
+                <div class="mb-3">
+                  <label for="username" class="form-label"
+                    >Nom d'utilisateur</label
+                  >
+                  <input
+                    type="text"
+                    formControlName="username"
+                    id="username"
+                    placeholder="Entrez votre nom d'utilisateur"
+                    class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f.username.errors }"
+                  />
+                  <div
+                    *ngIf="submitted && f.username.errors"
+                    class="invalid-feedback"
+                  >
+                    <div *ngIf="f.username.errors.required">
+                      Le nom d'utilisateur est requis
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                  <label for="email" class="form-label">Email</label>
+                  <input
+                    type="email"
+                    formControlName="email"
+                    id="email"
+                    placeholder="Entrez votre email"
+                    class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f.email.errors }"
+                  />
+                  <div
+                    *ngIf="submitted && f.email.errors"
+                    class="invalid-feedback"
+                  >
+                    <div *ngIf="f.email.errors.required">
+                      L'email est requis
+                    </div>
+                    <div *ngIf="f.email.errors.email">
+                      L'email doit être valide
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mot de passe -->
+                <div class="mb-3">
+                  <label for="password" class="form-label">Mot de passe</label>
+                  <input
+                    type="password"
+                    formControlName="password"
+                    id="password"
+                    placeholder="Entrez votre mot de passe"
+                    class="form-control"
+                    [ngClass]="{ 'is-invalid': submitted && f.password.errors }"
+                  />
+                  <div
+                    *ngIf="submitted && f.password.errors"
+                    class="invalid-feedback"
+                  >
+                    <div *ngIf="f.password.errors.required">
+                      Le mot de passe est requis
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Caméra -->
+                <!-- <div class="mb-3">
+                  <app-camera
+                    [username]="signupForm.get('username')?.value"
+                    (imageCaptured)="onImageCaptured($event)"
+                  >
+                  </app-camera>
+                </div> -->
+
+                <!-- Bouton S'inscrire -->
+                <div class="mt-4 d-grid">
+                  <button type="submit" class="btn btn-primary">
+                    S'inscrire
+                  </button>
+                </div>
+
+                <!-- Connexion sociale
+                <div class="mt-4 text-center">
+                  <h5 class="font-size-14 mb-3">Se connecter avec</h5>
+                  <ul class="list-inline">
+                    <li class="list-inline-item">
+                      <a
+                        href="javascript:void(0)"
+                        class="social-list-item bg-primary text-white border-primary"
+                      >
+                        <i class="mdi mdi-facebook"></i>
+                      </a>
+                    </li>
+                    <li class="list-inline-item">
+                      <a
+                        href="javascript:void(0)"
+                        class="social-list-item bg-info text-white border-info"
+                      >
+                        <i class="mdi mdi-twitter"></i>
+                      </a>
+                    </li>
+                    <li class="list-inline-item">
+                      <a
+                        href="javascript:void(0)"
+                        class="social-list-item bg-danger text-white border-danger"
+                      >
+                        <i class="mdi mdi-google"></i>
+                      </a>
+                    </li>
+                  </ul>
+                </div> -->
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 text-center">
+          <p>
+            Vous avez déjà un compte ?
+            <a routerLink="/auth/login" class="fw-medium text-primary"
+              >Se connecter</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
